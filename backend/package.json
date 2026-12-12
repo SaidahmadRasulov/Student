@@ -1,0 +1,20 @@
+{
+  "name": "student-project-showcase-backend",
+  "version": "1.0.0",
+  "description": "Backend API and Google Sheets integration for Student Project Showcase Platform",
+  "main": "src/index.js",
+  "type": "module",
+  "scripts": {
+    "start": "node src/index.js",
+    "dev": "node --watch src/index.js",
+    "test": "node --test tests/*.test.js"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.5",
+    "express": "^4.21.0",
+    "google-auth-library": "^9.14.1",
+    "googleapis": "^144.0.0",
+    "helmet": "^8.0.0"
+  }
+}
