@@ -11,8 +11,12 @@ const app = express();
 app.use(helmet());
 app.use(
   cors({
-    origin: env.frontendOrigin,
-    methods: ['GET', 'POST', 'PUT'],
+    origin: [
+      'http://localhost:5173',
+      'https://otaonalar-taqdimoti.netlify.app',
+    ],
+    methods: ['GET', 'POST', 'PUT', 'OPTIONS'],
+    allowedHeaders: ['Content-Type', 'Authorization'],
   })
 );
 app.use(express.json());
