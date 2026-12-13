@@ -25,7 +25,6 @@ function AppLayout() {
           <Route path="/students" element={<StudentsPage />} />
           <Route path="/students/:id" element={<StudentDetailPage />} />
           <Route path="/projects" element={<ProjectsPage />} />
-          <Route path="/best-projects" element={<BestProjectsPage />} />
           <Route path="/random" element={<RandomBestPage />} />
           <Route path="/presentation" element={<PresentationPage />} />
           <Route path="/admin" element={<AdminPage />} />

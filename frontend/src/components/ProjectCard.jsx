@@ -6,11 +6,7 @@ export function ProjectCard({ project }) {
 
   return (
     <article
-      className={`card-hover flex flex-col justify-between rounded-2xl border bg-white p-5 shadow-sm ${
-        isBest
-          ? 'border-rose-200 ring-1 ring-rose-100'
-          : 'border-slate-200/80'
-      }`}
+      className={`card-hover flex flex-col justify-between rounded-2xl border bg-white p-5 shadow-sm `}
     >
       <div>
         <div className="flex items-start justify-between gap-2">

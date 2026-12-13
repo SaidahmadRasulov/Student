@@ -43,17 +43,6 @@ export function StudentCard({ student }) {
               {student.projectCount}
             </p>
           </div>
-          {showBestCount && (
-            <div className="rounded-xl bg-rose-50/70 px-3 py-2.5">
-              <div className="flex items-center gap-1.5 text-xs text-rose-700">
-                <Award className="h-3.5 w-3.5 text-rose-600" />
-                <span>Eng yaxshi</span>
-              </div>
-              <p className="mt-1 font-display text-lg font-bold text-rose-700">
-                {student.bestProjectCount}
-              </p>
-            </div>
-          )}
         </div>
       </div>
 
