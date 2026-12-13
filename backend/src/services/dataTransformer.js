@@ -97,14 +97,13 @@ export function transformSheetData(sheetPayload, options = {}) {
   }
 
   const headerCells = rowData[0]?.values || [];
-  const MAX_COL_INDEX = 14;
-  const projectColumns = [];
-  for (let col = 2; col <= MAX_COL_INDEX; col += 1) {
-    const headerText = getCellText(headerCells[col]);
-    projectColumns.push({
-      colIndex: col,
-      name: headerText || `Loyiha ${col - 1}`,
-    });
+
+  let maxColIndex = Math.max(14, headerCells.length - 1);
+  for (let r = 0; r < rowData.length; r += 1) {
+    const rowLen = (rowData[r]?.values || []).length;
+    if (rowLen - 1 > maxColIndex) {
+      maxColIndex = rowLen - 1;
+    }
   }
 
   let isBestColIndex = -1;
@@ -112,6 +111,16 @@ export function transformSheetData(sheetPayload, options = {}) {
     isBestColIndex = headerCells.findIndex(
       (cell) => getCellText(cell).toLowerCase() === 'isbest'
     );
+  }
+
+  const projectColumns = [];
+  for (let col = 2; col <= maxColIndex; col += 1) {
+    if (col === isBestColIndex) continue;
+    const headerText = getCellText(headerCells[col]);
+    projectColumns.push({
+      colIndex: col,
+      name: headerText || `Loyiha ${col - 1}`,
+    });
   }
 
   const { mergedGroupByRow, mergedStudentByRow } = buildMergeLookup(merges, rowData);

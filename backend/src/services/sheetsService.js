@@ -1,50 +1,39 @@
-
 import { env } from '../config/env.js';
+import { getSheetsClient } from './googleAuth.js';
 import { settingsService } from './settingsService.js';
 
 export async function fetchProjectsSheetGrid() {
-  if (!env.appsScriptUrl || !env.apiSecret) {
-    throw new Error(
-      'APPS_SCRIPT_URL yoki API_SECRET sozlanmagan.'
-    );
-  }
+  const sheets = await getSheetsClient();
+  const sheetName = settingsService.getAll().activeSheetName || env.projectsSheetName;
 
-  const sheetName =
-    settingsService.getAll().activeSheetName ||
-    env.projectsSheetName;
-
-  const url = new URL(env.appsScriptUrl);
-
-  url.searchParams.set('token', env.apiSecret);
-  url.searchParams.set('sheet', sheetName);
-
-  const response = await fetch(url.toString(), {
-    method: 'GET',
-    redirect: 'follow',
-    headers: {
-      Accept: 'application/json'
-    }
+  const response = await sheets.spreadsheets.get({
+    spreadsheetId: env.spreadsheetId,
+    ranges: [`'${sheetName}'`],
+    includeGridData: true,
   });
 
-  if (!response.ok) {
+  const spreadsheet = response.data;
+  const targetSheet =
+    spreadsheet.sheets?.find(
+      (s) => s.properties?.title?.toLowerCase() === sheetName.toLowerCase()
+    ) || spreadsheet.sheets?.[0];
+
+  if (!targetSheet) {
     throw new Error(
-      `Apps Script HTTP xatosi: ${response.status}`
+      `"${env.spreadsheetId}" jadvalida "${sheetName}" varag‘i topilmadi.`
     );
   }
 
-  const result = await response.json();
-
-  if (!result.success) {
-    throw new Error(
-      result.error || 'Google Sheets ma’lumotlarini olishda xatolik.'
-    );
-  }
+  const gridData = targetSheet.data?.[0];
+  const rowData = Array.isArray(gridData?.rowData) ? gridData.rowData : [];
 
   return {
-    spreadsheetTitle: result.spreadsheetTitle || 'Saidahmad',
-    sheetTitle: result.sheetTitle || sheetName,
-    availableTabs: result.availableTabs || [],
-    merges: result.merges || [],
-    rowData: result.rowData || []
+    spreadsheetTitle: spreadsheet.properties?.title || 'Saidahmad',
+    sheetTitle: targetSheet.properties?.title || sheetName,
+    availableTabs: (spreadsheet.sheets || [])
+      .map((s) => s.properties?.title)
+      .filter(Boolean),
+    merges: Array.isArray(targetSheet.merges) ? targetSheet.merges : [],
+    rowData,
   };
 }
