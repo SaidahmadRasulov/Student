@@ -24,9 +24,6 @@ export function Navbar() {
     { to: '/groups', label: 'Guruhlar', icon: Layers },
     { to: '/students', label: 'Talabalar', icon: Users },
     { to: '/projects', label: 'Loyihalar', icon: FolderKanban },
-    ...(publicSettings.enableBestProjectsPage
-      ? [{ to: '/best-projects', label: 'Eng yaxshilar', icon: Award }]
-      : []),
     ...(publicSettings.enableRandomizer
       ? [{ to: '/random', label: 'Tasodifiy', icon: Shuffle }]
       : []),
